@@ -1,1 +1,4 @@
-Welcome to the forum-go wiki!
+# Welcome to the forum-go wiki!
+
+The following page link explain in detail the inner workings of the key features of this project, if you need help understanding any part of the project please refer to one of the page links bellow :
+
