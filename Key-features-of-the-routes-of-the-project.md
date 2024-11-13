@@ -7,11 +7,13 @@ The routes.go file is a crucial component of the forum application's server-side
 
 The main function RegisterRoutes() creates an http.ServeMux instance and registers all the routes for the application:
 
+```
 func (s *Server) RegisterRoutes() http.Handler {
     mux := http.NewServeMux()
     // ... route registrations ...
     return s.authenticate(mux)
 }
+```
 
 This centralized approach allows for easy management of all routes in one place allowing to clearly and easily change routes if ever necessary.
 
