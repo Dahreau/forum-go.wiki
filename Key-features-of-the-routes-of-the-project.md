@@ -41,12 +41,12 @@ This ensures that only authenticated users can access most parts of the forum.
 
 The file includes handlers for a wide range of functionalities:
 
--User management (/login, /register, /logout)
--Post management (/posts/create, /posts/delete/{id})
--Comment management (/comment/delete/{id}, /comment/edit/{id})
--Category management (/categories/add, /categories/delete/{id})
--Admin panel (/adminPanel)
--Reporting (/report)
+- User management (/login, /register, /logout)
+- Post management (/posts/create, /posts/delete/{id})
+- Comment management (/comment/delete/{id}, /comment/edit/{id})
+- Category management (/categories/add, /categories/delete/{id})
+- Admin panel (/adminPanel)
+- Reporting (/report)
 
 Each of these routes corresponds to specific functions within the Server struct, ensuring a clear separation of concerns.
 This separation allows to easily work and eventually correct specific routes.
