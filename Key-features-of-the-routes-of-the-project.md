@@ -4,6 +4,7 @@ The routes.go file is a crucial component of the forum application's server-side
 
 ## Key Features
 ### 1. HTTP Handler Registration
+
 The main function RegisterRoutes() creates an http.ServeMux instance and registers all the routes for the application:
 
 func (s *Server) RegisterRoutes() http.Handler {
@@ -11,21 +12,26 @@ func (s *Server) RegisterRoutes() http.Handler {
     // ... route registrations ...
     return s.authenticate(mux)
 }
-This centralized approach allows for easy management of all routes in one place.
 
-2. Asset Handling
-The file includes special handling for static assets:
+This centralized approach allows for easy management of all routes in one place allowing to clearly and easily change routes if ever necessary.
+
+### 2. Asset Handling
+
+We have included special handling for the different static assets of the file :
 
 mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
+
 This ensures that all requests starting with /assets/ are served from the ./assets directory.
 
-3. Authentication
+### 3. Authentication
+
 The RegisterRoutes() function returns the result of calling s.authenticate(mux), indicating that all routes require authentication:
 
 return s.authenticate(mux)
+
 This ensures that only authenticated users can access most parts of the forum.
 
-4. Comprehensive Route Coverage
+### 4. Comprehensive Route Coverage
 The file includes handlers for a wide range of functionalities:
 
 User management (/login, /register, /logout)
