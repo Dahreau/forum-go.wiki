@@ -2,12 +2,12 @@
 
 The structure of the server encapsulates the main components of the application:
 
--Port number
--Database service
--User list
--Category list
--Post list
--Session ID
+- Port number
+- Database service
+- User list
+- Category list
+- Post list
+- Session ID
 
 ### Initialization
 
