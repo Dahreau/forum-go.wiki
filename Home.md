@@ -2,4 +2,4 @@ Welcome to the forum-go wiki!
 
 The following page link explain in detail the inner workings of the key features of this project, if you need help understanding any part of the project please refer to one of the page links bellow :
 
-[a relative link](Key features of the models of the project.md)
+[a relative link](Key-features-of-the-models-of-the-project.md)
