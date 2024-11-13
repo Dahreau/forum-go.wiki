@@ -21,7 +21,9 @@ This centralized approach allows for easy management of all routes in one place 
 
 We have included special handling for the different static assets of the file :
 
+```
 mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
+```
 
 This ensures that all requests starting with /assets/ are served from the ./assets directory.
 
@@ -29,7 +31,9 @@ This ensures that all requests starting with /assets/ are served from the ./asse
 
 The RegisterRoutes() function returns the result of calling s.authenticate(mux), indicating that all routes require authentication:
 
+```
 return s.authenticate(mux)
+```
 
 This ensures that only authenticated users can access most parts of the forum.
 
@@ -51,7 +55,9 @@ This separation allows to easily work and eventually correct specific routes.
 
 Several custom handlers are defined, such as:
 
+```
 func (s *Server) HomePageHandler(w http.ResponseWriter, r *http.Request)
+```
 
 These handlers manage the logic for each route, including data retrieval from the database and rendering of appropriate templates.
 
@@ -59,10 +65,12 @@ These handlers manage the logic for each route, including data retrieval from th
 
 The code includes basic error handling within handlers, ensuring robustness:
 
+```
 if err != nil {
     http.Error(w, err.Error(), http.StatusInternalServerError)
     return
 }
+```
 
 The above error message is a general use case error handling message but some more specific error handling has also been included for some of the more precise error we might encounter.
 
@@ -70,7 +78,9 @@ The above error message is a general use case error handling message but some mo
 
 The code uses redirects for various actions, such as after login/logout or when voting on posts:
 
+```
 http.Redirect(w, r, "/post/"+postID, http.StatusSeeOther)
+```
 
 This improves user experience by guiding them to relevant pages after actions or coming back to a previous page easily for ergonomic purposes ensuring a pleasant user experience throughout the forum website.
 
@@ -78,7 +88,9 @@ This improves user experience by guiding them to relevant pages after actions or
 
 Similarly to most key features of the project, an health check endpoint is implemented:
 
+```
 func (s *Server) healthHandler(w http.ResponseWriter, r *http.Request)
+```
 
 This allows for monitoring the application's status by tracking the essential data that runs the forum.
 
