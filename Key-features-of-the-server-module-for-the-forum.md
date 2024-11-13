@@ -1,4 +1,4 @@
-### Server Structure: The Server 
+## Server Structure: The Server 
 
 The structure of the server encapsulates the main components of the application:
 
