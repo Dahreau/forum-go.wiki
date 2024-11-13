@@ -1,0 +1,64 @@
+# Overview
+
+The routes.go file is a crucial component of the forum application's server-side logic. It defines the routing structure for handling various HTTP requests, mapping them to appropriate handlers, and managing authentication.
+
+## Key Features
+### 1. HTTP Handler Registration
+The main function RegisterRoutes() creates an http.ServeMux instance and registers all the routes for the application:
+
+func (s *Server) RegisterRoutes() http.Handler {
+    mux := http.NewServeMux()
+    // ... route registrations ...
+    return s.authenticate(mux)
+}
+This centralized approach allows for easy management of all routes in one place.
+
+2. Asset Handling
+The file includes special handling for static assets:
+
+mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("./assets"))))
+This ensures that all requests starting with /assets/ are served from the ./assets directory.
+
+3. Authentication
+The RegisterRoutes() function returns the result of calling s.authenticate(mux), indicating that all routes require authentication:
+
+return s.authenticate(mux)
+This ensures that only authenticated users can access most parts of the forum.
+
+4. Comprehensive Route Coverage
+The file includes handlers for a wide range of functionalities:
+
+User management (/login, /register, /logout)
+Post management (/posts/create, /posts/delete/{id})
+Comment management (/comment/delete/{id}, /comment/edit/{id})
+Category management (/categories/add, /categories/delete/{id})
+Admin panel (/adminPanel)
+Reporting (/report)
+Each of these routes corresponds to specific functions within the Server struct, ensuring a clear separation of concerns.
+
+5. Custom Handlers
+Several custom handlers are defined, such as:
+
+func (s *Server) HomePageHandler(w http.ResponseWriter, r *http.Request)
+These handlers manage the logic for each route, including data retrieval from the database and rendering of appropriate templates.
+
+6. Error Handling
+The code includes basic error handling within handlers, ensuring robustness:
+
+if err != nil {
+    http.Error(w, err.Error(), http.StatusInternalServerError)
+    return
+}
+7. Redirects
+The code uses redirects for various actions, such as after login/logout or when voting on posts:
+
+http.Redirect(w, r, "/post/"+postID, http.StatusSeeOther)
+This improves user experience by guiding them to relevant pages after actions.
+
+8. Health Check
+A health check endpoint is implemented:
+
+func (s *Server) healthHandler(w http.ResponseWriter, r *http.Request)
+This allows for monitoring the application's status.
+
+In conclusion, routes.go provides a comprehensive routing structure for the forum application, ensuring secure access control, efficient handling of various functionalities, and a smooth user experience. Its modular design makes it easy to maintain and extend as the application grows.
