@@ -16,10 +16,3 @@ In-depth information about the server setup and architecture. This section cover
 
 🔹 [Link to the key features of the routes](Key-features-of-the-routes-of-the-project)  
 Description of the API routes used in the project. Understand how requests are handled, endpoints are structured, and responses are managed.
-
-***
-
-💡 Need Help?
-For further assistance, feel free to explore each section or reach out via issues in the repository!
-
-Happy coding! 😊
